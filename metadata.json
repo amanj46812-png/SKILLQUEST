@@ -1,0 +1,5 @@
+{
+  "name": "SkillQuest",
+  "description": "A game-based skill marketplace where users prove their abilities through quests and battles.",
+  "requestFramePermissions": ["camera", "microphone"]
+}

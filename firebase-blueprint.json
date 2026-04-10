@@ -1,0 +1,87 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Stores user game stats, avatar, and skill levels.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "avatar": {
+          "type": "object",
+          "properties": {
+            "type": { "type": "string", "enum": ["warrior", "mage", "rogue", "engineer"] },
+            "color": { "type": "string" }
+          }
+        },
+        "xp": { "type": "number", "description": "Total Experience Points" },
+        "tier": { "type": "string", "enum": ["Bronze", "Silver", "Gold", "Elite"] },
+        "skills": {
+          "type": "object",
+          "properties": {
+            "coding": { "type": "number" },
+            "design": { "type": "number" },
+            "communication": { "type": "number" },
+            "business": { "type": "number" }
+          }
+        },
+        "inventory": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "List of earned badges and tools"
+        }
+      },
+      "required": ["uid", "displayName", "xp", "tier"]
+    },
+    "Quest": {
+      "title": "Skill Quest",
+      "description": "A challenge for users to prove their skills.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string", "enum": ["coding", "design", "communication", "business"] },
+        "difficulty": { "type": "string", "enum": ["Beginner", "Intermediate", "Pro"] },
+        "xpReward": { "type": "number" },
+        "task": { "type": "string", "description": "The actual challenge prompt" }
+      },
+      "required": ["title", "category", "difficulty", "xpReward"]
+    },
+    "QuestSubmission": {
+      "title": "Quest Submission",
+      "description": "A user's attempt at a quest.",
+      "type": "object",
+      "properties": {
+        "questId": { "type": "string" },
+        "userId": { "type": "string" },
+        "content": { "type": "string", "description": "Code, text, or link to submission" },
+        "status": { "type": "string", "enum": ["pending", "evaluated"] },
+        "feedback": { "type": "string" },
+        "score": { "type": "number" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["questId", "userId", "content", "status"]
+    },
+    "Battle": {
+      "title": "Skill Battle",
+      "description": "A 1v1 live challenge between two users.",
+      "type": "object",
+      "properties": {
+        "participants": { "type": "array", "items": { "type": "string" } },
+        "questId": { "type": "string" },
+        "status": { "type": "string", "enum": ["waiting", "active", "completed"] },
+        "scores": { "type": "object" },
+        "winner": { "type": "string" },
+        "startTime": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participants", "questId", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": "User", "description": "User profiles" },
+    "/quests/{questId}": { "schema": "Quest", "description": "Available quests" },
+    "/submissions/{submissionId}": { "schema": "QuestSubmission", "description": "User quest attempts" },
+    "/battles/{battleId}": { "schema": "Battle", "description": "Live 1v1 battles" }
+  }
+}
